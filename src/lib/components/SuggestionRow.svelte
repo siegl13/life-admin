@@ -53,8 +53,9 @@
 						{t('ai.review.documentValue')}: {display(suggestion.suggestedValue)}
 					</span>
 					{#if suggestion.sourceText}
-						<span class="meta">{t('items.detail.fieldSource')}: <q>{suggestion.sourceText}</q></span
-						>
+						<span class="meta">
+							{t('items.detail.fieldSource')}: <q>{suggestion.sourceText}</q>
+						</span>
 					{/if}
 				</span>
 			</label>

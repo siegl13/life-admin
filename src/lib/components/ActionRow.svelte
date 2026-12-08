@@ -161,8 +161,10 @@ Always rendered inside a What's next item-context wrapper (see +page.svelte).
 			<details class="action-menu">
 				<summary
 					id={dueMenuButtonId}
-					aria-label={t('whatsNext.moreActions', { label: action.label })}>⋯</summary
+					aria-label={t('whatsNext.moreActions', { label: action.label })}
 				>
+					⋯
+				</summary>
 				<div class="action-menu__panel">
 					<a
 						href={resolve(`/items/[id]#action-${action.actionId}`, { id: itemId })}

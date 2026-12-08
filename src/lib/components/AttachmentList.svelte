@@ -69,8 +69,10 @@
 							href={resolve('/items/[id]/attachments/[attachmentId]', {
 								id: itemId,
 								attachmentId: attachment.id
-							})}>{attachmentDisplayName(attachment)}</a
+							})}
 						>
+							{attachmentDisplayName(attachment)}
+						</a>
 						<span class="document-row__original">
 							{t('items.detail.attachmentOriginalFilename')}: {attachment.filename}
 						</span>
@@ -97,8 +99,10 @@
 						name="removeAttachmentId"
 						value={attachment.id}
 						formaction="?/removeAttachment"
-						class="text-action--muted">{t('items.detail.removeAttachment')}</button
+						class="text-action--muted"
 					>
+						{t('items.detail.removeAttachment')}
+					</button>
 				</div>
 			{/each}
 		</div>

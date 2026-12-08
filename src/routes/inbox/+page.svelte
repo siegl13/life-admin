@@ -82,8 +82,9 @@
 						<a
 							class="inbox-back-link"
 							href={resolve(`/inbox?doc=${encodeURIComponent(document.id)}&view=list`)}
-							>{t('inbox.backToList')}</a
 						>
+							{t('inbox.backToList')}
+						</a>
 						<InboxRouteForm {document} {data} {typeAbbreviation} {uploadDate} {relativeTime} />
 					</article>
 				{/if}

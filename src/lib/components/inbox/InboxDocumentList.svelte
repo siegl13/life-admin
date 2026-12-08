@@ -43,9 +43,9 @@
 								time: relativeTime(document.createdAt)
 							})}
 						</span>
-						<span class="status-pill" class:status-pill--ready={Boolean(document.suggestion)}
-							>{statusLabel(document)}</span
-						>
+						<span class="status-pill" class:status-pill--ready={Boolean(document.suggestion)}>
+							{statusLabel(document)}
+						</span>
 					</span>
 				</a>
 			</li>

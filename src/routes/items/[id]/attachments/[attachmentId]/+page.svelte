@@ -58,8 +58,10 @@
 			id: data.item.id,
 			attachmentId: data.attachment.id
 		})}
-		download>{t('items.detail.attachmentDownload')}</a
+		download
 	>
+		{t('items.detail.attachmentDownload')}
+	</a>
 	{#if data.aiExtractionAvailable && data.attachment.byteSize <= data.aiMaxDocumentBytes}
 		<form method="POST" action="?/extract" aria-busy={analyzing} onsubmit={startAnalyzing}>
 			<button type="submit" class="quiet" disabled={analyzing}>
@@ -86,8 +88,10 @@
 						id: data.item.id,
 						attachmentId: data.attachment.id
 					})}
-					download>{t('items.detail.attachmentDownload')}</a
+					download
 				>
+					{t('items.detail.attachmentDownload')}
+				</a>
 			</div>
 		</object>
 	{:else if data.attachment.mimeType === 'image/jpeg' || data.attachment.mimeType === 'image/png' || data.attachment.mimeType === 'image/webp'}

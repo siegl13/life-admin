@@ -6,6 +6,10 @@ updates:
     schedule:
       interval: 'weekly'
     open-pull-requests-limit: 5
+    ignore:
+      # Revisit once svelte-check and typescript-eslint support TypeScript 7.
+      - dependency-name: 'typescript'
+        versions: ['7.x']
     groups:
       npm-production:
         dependency-type: 'production'
