@@ -16,6 +16,10 @@ try {
 
 // The adapter reads these once at import time, so set them first.
 Object.assign(process.env, model.adapterEnv);
+// The adapter rejects a blank ORIGIN, but Life Admin treats it as unset.
+if (model.mode !== 'origin') {
+	delete process.env.ORIGIN;
+}
 
 const { server } = await import('../build/index.js');
 
