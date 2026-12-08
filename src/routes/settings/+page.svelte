@@ -48,11 +48,11 @@
 				</div>
 				<div class="settings-group__body">
 					<div class="data-row">
-						<span class="meta"
-							>{t('settings.system.version')}
+						<span class="meta">
+							{t('settings.system.version')}
 							{data.build.version} · {t('settings.system.build')}
-							{data.build.revision}</span
-						>
+							{data.build.revision}
+						</span>
 					</div>
 				</div>
 			</section>
@@ -208,9 +208,9 @@
 				</div>
 				<div class="settings-group__body">
 					<p>
-						<a class="button quiet" href={resolve('/settings/backup')}
-							>{t('settings.backup.download')}</a
-						>
+						<a class="button quiet" href={resolve('/settings/backup')}>
+							{t('settings.backup.download')}
+						</a>
 					</p>
 					<p class="hint">{t('settings.backup.hint')}</p>
 
@@ -294,9 +294,9 @@
 					<div class="data-list">
 						{#each data.playbooks as playbook (playbook.id)}
 							<div class="data-row" id={`g-playbook-${playbook.id}`}>
-								<span class="data-row__value"
-									>{resolveLabel(playbook.name, playbook.labelI18n)}</span
-								>
+								<span class="data-row__value">
+									{resolveLabel(playbook.name, playbook.labelI18n)}
+								</span>
 								<span class="meta">
 									{playbook.source === 'bundled'
 										? t('settings.sourceBundled')
@@ -337,11 +337,11 @@
 									accept=".yaml,application/x-yaml,text/yaml"
 								/>
 							</div>
-							<label class="checkbox-row"
-								><input name="replace" type="checkbox" value="yes" />{t(
+							<label class="checkbox-row">
+								<input name="replace" type="checkbox" value="yes" />{t(
 									'settings.playbooks.replaceConfirm'
-								)}</label
-							>
+								)}
+							</label>
 							<p class="hint">{t('settings.playbooks.installHint')}</p>
 							<button type="submit">{t('settings.playbooks.addSubmit')}</button>
 						</form>
@@ -356,10 +356,11 @@
 					<span
 						class:settings-group__state--on={data.notifications.enabled}
 						class="settings-group__state"
-						>{data.notifications.enabled
-							? t('settings.notify.stateOn')
-							: t('settings.notify.stateOff')}</span
 					>
+						{data.notifications.enabled
+							? t('settings.notify.stateOn')
+							: t('settings.notify.stateOff')}
+					</span>
 				</div>
 				<div class="settings-group__body">
 					<p class="hint">{t('settings.notify.explain3')}</p>
@@ -410,11 +411,11 @@
 											? t('settings.notify.channelConfiguredOff')
 											: t('settings.notify.channelNotConfigured')}
 								</span>
-								<span class="notification-channel__action"
-									>{data.notifications.topic
+								<span class="notification-channel__action">
+									{data.notifications.topic
 										? t('settings.notify.edit')
-										: t('settings.notify.setup')}</span
-								>
+										: t('settings.notify.setup')}
+								</span>
 							</summary>
 							<form method="POST" action="?/saveNotifications" class="form-stack" novalidate>
 								<input type="hidden" name="channel" value="NTFY" />
@@ -438,12 +439,12 @@
 										<span class="field-row__optional">{t('settings.notify.tokenOptional')}</span>
 									</div>
 									<input id="notify-ntfy-token" name="token" type="password" autocomplete="off" />
-									{#if data.notifications.tokenSet}<span class="hint"
-											>{t('settings.notify.tokenSet')}</span
-										><label class="checkbox-row"
-											><input name="removeToken" type="checkbox" value="yes" />
-											{t('settings.notify.tokenClear')}</label
-										>{/if}
+									{#if data.notifications.tokenSet}<span class="hint">
+											{t('settings.notify.tokenSet')}
+										</span><label class="checkbox-row">
+											<input name="removeToken" type="checkbox" value="yes" />
+											{t('settings.notify.tokenClear')}
+										</label>{/if}
 								</div>
 								<div class="field-row">
 									<label for="notify-ntfy-lead-days">{t('settings.notify.leadDays')}</label>
@@ -469,35 +470,35 @@
 									/>
 									<span class="hint">{t('settings.notify.reminderTimeHint')}</span>
 								</div>
-								<label class="checkbox-row"
-									><input
+								<label class="checkbox-row">
+									<input
 										name="minimalContent"
 										type="checkbox"
 										value="yes"
 										checked={data.notifications.minimalContent}
 									/>
-									{t('settings.notify.minimal')}</label
-								>
+									{t('settings.notify.minimal')}
+								</label>
 								<span class="hint">{t('settings.notify.minimalHint')}</span>
-								<label class="checkbox-row"
-									><input
+								<label class="checkbox-row">
+									<input
 										name="enabled"
 										type="checkbox"
 										value="yes"
 										checked={data.notifications.enabled}
 									/>
-									{t('settings.notify.enabled')}</label
-								>
+									{t('settings.notify.enabled')}
+								</label>
 								<div class="form-actions notification-channel__actions">
 									<button type="submit">{t('items.detail.save')}</button>
 									<button type="submit" formaction="?/testNotification" class="link">
 										{t('settings.notify.test')}
 									</button>
-									{#if data.notifications.lastTickAt}<span class="meta"
-											>{t('settings.notify.lastTick', {
+									{#if data.notifications.lastTickAt}<span class="meta">
+											{t('settings.notify.lastTick', {
 												time: relativeTime(data.notifications.lastTickAt)
-											})}</span
-										>{/if}
+											})}
+										</span>{/if}
 								</div>
 							</form>
 						</details>
@@ -522,11 +523,11 @@
 											? t('settings.notify.channelConfiguredOff')
 											: t('settings.notify.channelNotConfigured')}
 								</span>
-								<span class="notification-channel__action"
-									>{data.notifications.webhookSet
+								<span class="notification-channel__action">
+									{data.notifications.webhookSet
 										? t('settings.notify.edit')
-										: t('settings.notify.setup')}</span
-								>
+										: t('settings.notify.setup')}
+								</span>
 							</summary>
 							<form method="POST" action="?/saveNotifications" class="form-stack" novalidate>
 								<input type="hidden" name="channel" value="SLACK" />
@@ -540,12 +541,12 @@
 										type="password"
 										autocomplete="off"
 									/>
-									{#if data.notifications.webhookSet}<span class="hint"
-											>{t('settings.notify.webhookSet')}</span
-										><label class="checkbox-row"
-											><input name="removeWebhook" type="checkbox" value="yes" />
-											{t('settings.notify.webhookClear')}</label
-										>{/if}
+									{#if data.notifications.webhookSet}<span class="hint">
+											{t('settings.notify.webhookSet')}
+										</span><label class="checkbox-row">
+											<input name="removeWebhook" type="checkbox" value="yes" />
+											{t('settings.notify.webhookClear')}
+										</label>{/if}
 								</div>
 								<div class="field-row">
 									<label for="notify-slack-lead-days">{t('settings.notify.leadDays')}</label>
@@ -560,8 +561,9 @@
 									<span class="hint">{t('settings.notify.leadDaysHint')}</span>
 								</div>
 								<div class="field-row">
-									<label for="notify-slack-reminder-time">{t('settings.notify.reminderTime')}</label
-									>
+									<label for="notify-slack-reminder-time">
+										{t('settings.notify.reminderTime')}
+									</label>
 									<input
 										id="notify-slack-reminder-time"
 										name="reminderTime"
@@ -572,35 +574,35 @@
 									/>
 									<span class="hint">{t('settings.notify.reminderTimeHint')}</span>
 								</div>
-								<label class="checkbox-row"
-									><input
+								<label class="checkbox-row">
+									<input
 										name="minimalContent"
 										type="checkbox"
 										value="yes"
 										checked={data.notifications.minimalContent}
 									/>
-									{t('settings.notify.minimal')}</label
-								>
+									{t('settings.notify.minimal')}
+								</label>
 								<span class="hint">{t('settings.notify.minimalHint')}</span>
-								<label class="checkbox-row"
-									><input
+								<label class="checkbox-row">
+									<input
 										name="enabled"
 										type="checkbox"
 										value="yes"
 										checked={data.notifications.enabled}
 									/>
-									{t('settings.notify.enabled')}</label
-								>
+									{t('settings.notify.enabled')}
+								</label>
 								<div class="form-actions notification-channel__actions">
 									<button type="submit">{t('items.detail.save')}</button>
 									<button type="submit" formaction="?/testNotification" class="link">
 										{t('settings.notify.test')}
 									</button>
-									{#if data.notifications.lastTickAt}<span class="meta"
-											>{t('settings.notify.lastTick', {
+									{#if data.notifications.lastTickAt}<span class="meta">
+											{t('settings.notify.lastTick', {
 												time: relativeTime(data.notifications.lastTickAt)
-											})}</span
-										>{/if}
+											})}
+										</span>{/if}
 								</div>
 							</form>
 						</details>
@@ -621,9 +623,9 @@
 
 					<div class="info-box">
 						<div class="info-box__row">
-							<span class="info-box__label info-box__label--positive"
-								>{t('settings.ai.onlyLabel')}</span
-							>
+							<span class="info-box__label info-box__label--positive">
+								{t('settings.ai.onlyLabel')}
+							</span>
 							<span>{t('settings.ai.onlyBody')}</span>
 						</div>
 						<div class="info-box__row">
@@ -676,9 +678,9 @@
 								{t('settings.ai.consent')}
 							</label>
 							<div class="form-actions">
-								<button type="submit" disabled={!data.ai.keyPresent}
-									>{t('settings.ai.enable')}</button
-								>
+								<button type="submit" disabled={!data.ai.keyPresent}>
+									{t('settings.ai.enable')}
+								</button>
 								<span class="hint">{t('settings.ai.canDisableAnytime')}</span>
 							</div>
 						</form>

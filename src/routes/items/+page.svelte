@@ -40,8 +40,9 @@
 						class="pill items-list__playbook"
 						class:pill--neutral={!item.playbookName}
 						title={item.playbookName ?? t('items.new.noPlaybook')}
-						>{item.playbookName ?? t('items.new.noPlaybook')}</span
 					>
+						{item.playbookName ?? t('items.new.noPlaybook')}
+					</span>
 				</a>
 			{/each}
 		</div>

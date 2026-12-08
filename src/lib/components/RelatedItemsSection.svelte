@@ -58,8 +58,9 @@
 			<a class="related-row" href={resolve('/items/[id]', { id: related.id })}>
 				<span class="related-row__text">
 					<span class="related-row__title">{related.title}</span>
-					{#if related.playbookName}<span class="related-row__meta">{related.playbookName}</span
-						>{/if}
+					{#if related.playbookName}<span class="related-row__meta">
+							{related.playbookName}
+						</span>{/if}
 				</span>
 				<span class="related-row__arrow" aria-hidden="true">→</span>
 			</a>
@@ -86,9 +87,9 @@
 		{:else}
 			<h2 class="section__label" id="relations-label">{t('items.detail.relations')}</h2>
 		{/if}
-		<a href={resolve('/items/[id]?manage=relations#relations', { id: itemId })}
-			>{t('items.detail.relationsAdd')}</a
-		>
+		<a href={resolve('/items/[id]?manage=relations#relations', { id: itemId })}>
+			{t('items.detail.relationsAdd')}
+		</a>
 	</div>
 	<p class="hint">{t('items.detail.relationsEmpty')}</p>
 {/snippet}
@@ -119,16 +120,16 @@
 						<div class="related-manage-row">
 							<span class="related-row__text">
 								<span class="related-row__title">{related.title}</span>
-								{#if related.playbookName}<span class="related-row__meta"
-										>{related.playbookName}</span
-									>{/if}
+								{#if related.playbookName}<span class="related-row__meta">
+										{related.playbookName}
+									</span>{/if}
 							</span>
 							<form method="POST" action="?/unlinkItem">
 								<input type="hidden" name="relatedItemId" value={related.id} />
 								<input type="hidden" name="q" value={query} />
-								<button type="submit" class="relation-unlink"
-									>{t('items.detail.relationsUnlink')}</button
-								>
+								<button type="submit" class="relation-unlink">
+									{t('items.detail.relationsUnlink')}
+								</button>
 							</form>
 						</div>
 					{/each}
@@ -140,9 +141,9 @@
 				<summary>{t('items.detail.relationsAdd')}</summary>
 				<form method="GET" class="relation-search">
 					<input type="hidden" name="manage" value="relations" />
-					<label for="relation-query" class="section__label"
-						>{t('items.detail.relationsSearch')}</label
-					>
+					<label for="relation-query" class="section__label">
+						{t('items.detail.relationsSearch')}
+					</label>
 					<div class="relation-search__controls">
 						<input
 							id="relation-query"
@@ -151,9 +152,9 @@
 							value={query}
 							placeholder={t('items.detail.relationsSearch')}
 						/>
-						<button type="submit" class="secondary"
-							>{t('items.detail.relationsSearchSubmit')}</button
-						>
+						<button type="submit" class="secondary">
+							{t('items.detail.relationsSearchSubmit')}
+						</button>
 					</div>
 				</form>
 
@@ -168,13 +169,12 @@
 								class="related-manage-row"
 							>
 								<span class="related-row__text">
-									<span class="related-row__title"
-										>{parts.before}{#if parts.match}<mark>{parts.match}</mark
-											>{/if}{parts.after}</span
-									>
-									{#if candidate.playbookName}<span class="related-row__meta"
-											>{candidate.playbookName}</span
-										>{/if}
+									<span class="related-row__title">
+										{parts.before}{#if parts.match}<mark>{parts.match}</mark>{/if}{parts.after}
+									</span>
+									{#if candidate.playbookName}<span class="related-row__meta">
+											{candidate.playbookName}
+										</span>{/if}
 								</span>
 								{#if candidate.alreadyLinked}
 									<span class="hint">{t('items.detail.relationsAlreadyLinked')}</span>

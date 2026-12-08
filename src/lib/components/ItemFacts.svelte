@@ -61,8 +61,10 @@
 									class="data-row__value facts-group__value"
 									class:facts-group__value--unbroken={isUnbrokenValue(displayValue(field))}
 									title={displayValue(field)}
-									aria-label={displayValue(field)}>{displayValue(field)}</span
+									aria-label={displayValue(field)}
 								>
+									{displayValue(field)}
+								</span>
 								{#if field.sourceText}
 									<p class="facts-group__source">
 										<span class="facts-group__source-label">{t('items.detail.fieldSource')}:</span>

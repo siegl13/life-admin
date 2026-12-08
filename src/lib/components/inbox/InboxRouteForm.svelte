@@ -85,8 +85,10 @@
 				type="submit"
 				formaction="?/analyze"
 				formnovalidate
-				disabled={analyzing}>{analyzing ? t('ai.analyzing') : t('inbox.analyze')}</button
+				disabled={analyzing}
 			>
+				{analyzing ? t('ai.analyzing') : t('inbox.analyze')}
+			</button>
 			{#if analyzing}<span class="hint" role="status">{t('ai.analyzingHint')}</span>{/if}
 		{/if}
 	</header>
@@ -95,11 +97,11 @@
 		<section class="suggestion" aria-labelledby={`suggestion-${document.id}`}>
 			<div class="suggestion__head">
 				<h3 id={`suggestion-${document.id}`}>{t('inbox.suggestion.label')}</h3>
-				<span class="suggestion__time"
-					>{t('inbox.suggestion.createdAt', {
+				<span class="suggestion__time">
+					{t('inbox.suggestion.createdAt', {
 						time: relativeTime(document.updatedAt)
-					})}</span
-				>
+					})}
+				</span>
 			</div>
 			<p>
 				{#if document.suggestion.documentKind}{t('inbox.suggestion.kind', {
@@ -137,9 +139,9 @@
 				{/if}
 			</div>
 			<div class="route-option__fields">
-				<label class="visually-hidden" for={`item-${document.id}`}
-					>{t('inbox.existingItemSelect')}</label
-				>
+				<label class="visually-hidden" for={`item-${document.id}`}>
+					{t('inbox.existingItemSelect')}
+				</label>
 				<select id={`item-${document.id}`} name="itemId">
 					<option value="">{t('inbox.select')}</option>
 					{#each data.items as item (item.id)}

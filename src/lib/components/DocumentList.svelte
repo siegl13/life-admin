@@ -90,11 +90,11 @@
 					</time>
 					{#if attachment.cycleId && cycleSequences[attachment.cycleId]}
 						<span aria-hidden="true">·</span>
-						<span
-							>{t('items.detail.attachmentCycle', {
+						<span>
+							{t('items.detail.attachmentCycle', {
 								sequence: String(cycleSequences[attachment.cycleId])
-							})}</span
-						>
+							})}
+						</span>
 					{/if}
 				</span>
 			</span>

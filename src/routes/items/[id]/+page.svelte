@@ -80,8 +80,9 @@
 				<a
 					class="button secondary"
 					href={resolve('/items/[id]?manage=relations#relations', { id: data.item.id })}
-					>{t('items.detail.linkItem')}</a
 				>
+					{t('items.detail.linkItem')}
+				</a>
 				<a class="button secondary page-head__more-link" href="#more-label">
 					{t('items.detail.more')}
 				</a>
@@ -194,8 +195,10 @@
 							href={resolve('/items/[id]/suggestions/[runId]', {
 								id: data.item.id,
 								runId: data.pendingExtractionRun.id
-							})}>{t('ai.review.title')}</a
+							})}
 						>
+							{t('ai.review.title')}
+						</a>
 					</span>
 				</div>
 			{/if}

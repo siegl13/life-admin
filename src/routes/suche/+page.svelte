@@ -103,8 +103,10 @@
 					type="button"
 					class="search-reset"
 					aria-label={t('search.reset')}
-					onclick={reset}><span aria-hidden="true">×</span></button
-				>{/if}
+					onclick={reset}
+				>
+					<span aria-hidden="true">×</span>
+				</button>{/if}
 		</form>
 		<p class="search-status" aria-live="polite">
 			{#if normalizedQuery.length === 0}{t('search.emptyStatus')}
@@ -132,28 +134,29 @@
 				{#each loadedData.results as result (result.itemId)}
 					<li>
 						<a href={resolve('/items/[id]', { id: result.itemId })}>
-							<span class="search-result__copy"
-								><strong
-									>{#each mark(result.title, result.highlight?.target === 'title' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark
-												>{part.value}</mark
-											>{:else}{part.value}{/if}{/each}</strong
-								>
-								<span class="meta"
-									>{#each mark(result.typeLabel, result.highlight?.target === 'type' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark
-												>{part.value}</mark
-											>{:else}{part.value}{/if}{/each}</span
-								>
-								{#if result.contextValue}<span class="search-result__context"
-										>{result.contextLabel}: {#each mark(result.contextValue, result.highlight?.target === 'context' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark
-													>{part.value}</mark
-												>{:else}{part.value}{/if}{/each}</span
-									>{/if}
-								{#if result.moreMatches === 1}<span class="hint">{t('search.oneMore')}</span
-									>{:else if result.moreMatches > 1}<span class="hint"
-										>{t('search.more', { count: String(result.moreMatches) })}</span
-									>{/if}
-							</span><span aria-hidden="true">›</span></a
-						>
+							<span class="search-result__copy">
+								<strong>
+									{#each mark(result.title, result.highlight?.target === 'title' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark>
+												{part.value}
+											</mark>{:else}{part.value}{/if}{/each}
+								</strong>
+								<span class="meta">
+									{#each mark(result.typeLabel, result.highlight?.target === 'type' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark>
+												{part.value}
+											</mark>{:else}{part.value}{/if}{/each}
+								</span>
+								{#if result.contextValue}<span class="search-result__context">
+										{result.contextLabel}: {#each mark(result.contextValue, result.highlight?.target === 'context' ? result.highlight : null) as part, index (index)}{#if part.marked}<mark>
+													{part.value}
+												</mark>{:else}{part.value}{/if}{/each}
+									</span>{/if}
+								{#if result.moreMatches === 1}<span class="hint">
+										{t('search.oneMore')}
+									</span>{:else if result.moreMatches > 1}<span class="hint">
+										{t('search.more', { count: String(result.moreMatches) })}
+									</span>{/if}
+							</span><span aria-hidden="true">›</span>
+						</a>
 					</li>
 				{/each}
 			</ul>

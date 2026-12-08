@@ -187,14 +187,14 @@
 						{#each group.events as event (event.id)}
 							<div class="history-event">
 								<span class="history-event__time">{formatTime(event.createdAt)}</span>
-								<span class="history-event__text"
-									>{getEventText(
+								<span class="history-event__text">
+									{getEventText(
 										event.eventType,
 										event.payload,
 										event.fieldLabel,
 										event.sourceDocumentName
-									)}</span
-								>
+									)}
+								</span>
 							</div>
 						{/each}
 					</div>
