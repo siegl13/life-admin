@@ -52,42 +52,50 @@ test('an item can be created from a playbook, saved with the date field empty, t
 	await page.getByRole('button', { name: 'Anlegen' }).click();
 
 	await expect(page).toHaveURL(/\/items\/[0-9a-f-]+$/);
-	const itemUrl = page.url();
+	const itemUrl = new URL(page.url());
+	try {
+		// The recommended date field is visibly optional, not required, and
+		// the item saves without it.
+		await openFieldsForEdit(page);
+		const dateInput = page.locator('input[type="date"]').first();
+		await expect(dateInput).not.toHaveAttribute('required');
 
-	// The recommended date field is visibly optional, not required, and
-	// the item saves without it.
-	await openFieldsForEdit(page);
-	const dateInput = page.locator('input[type="date"]').first();
-	await expect(dateInput).not.toHaveAttribute('required');
+		// Critical rule: an unresolved DERIVED action must not appear on
+		// What's Next while its date is missing — the item must not show up
+		// there at all yet.
+		await page.goto('/');
+		await expect(page.locator('.item-group', { hasText: 'Zweitwagen' })).toHaveCount(0);
 
-	// Critical rule: an unresolved DERIVED action must not appear on
-	// What's Next while its date is missing — the item must not show up
-	// there at all yet.
-	await page.goto('/');
-	await expect(page.locator('.item-group', { hasText: 'Zweitwagen' })).toHaveCount(0);
+		// Reopen the item (simulate the user coming back later).
+		await page.goto(itemUrl.href);
+		await expect(page.getByRole('heading', { name: 'Zweitwagen' })).toBeVisible();
 
-	// Reopen the item (simulate the user coming back later).
-	await page.goto(itemUrl);
-	await expect(page.getByRole('heading', { name: 'Zweitwagen' })).toBeVisible();
+		// Now fill in the date and save.
+		await openFieldsForEdit(page);
+		await page.locator('input[type="date"]').first().fill('2026-12-25');
+		await page.getByRole('button', { name: 'Speichern' }).click();
 
-	// Now fill in the date and save.
-	await openFieldsForEdit(page);
-	await page.locator('input[type="date"]').first().fill('2026-12-25');
-	await page.getByRole('button', { name: 'Speichern' }).click();
+		// Reload and confirm the value persisted. Scoped to the field's own id
+		// (not `.first()`): once the date resolves, the action becomes "now"
+		// and gains its own due-date-override date input higher up the page.
+		await page.goto(itemUrl.href);
+		await openFieldsForEdit(page);
+		await expect(page.locator('#next_inspection')).toHaveValue('2026-12-25');
 
-	// Reload and confirm the value persisted. Scoped to the field's own id
-	// (not `.first()`): once the date resolves, the action becomes "now"
-	// and gains its own due-date-override date input higher up the page.
-	await page.goto(itemUrl);
-	await openFieldsForEdit(page);
-	await expect(page.locator('#next_inspection')).toHaveValue('2026-12-25');
-
-	// Now that the date is resolved, the derived action must appear on
-	// What's Next, grouped under this item.
-	await page.goto('/');
-	const group = page.locator('.item-group', { hasText: 'Zweitwagen' });
-	await expect(group).toBeVisible();
-	await expect(group.getByText('HU-Termin planen')).toBeVisible();
+		// Now that the date is resolved, the derived action must appear on
+		// What's Next, grouped under this item.
+		await page.goto('/');
+		const group = page.locator('.item-group', { hasText: 'Zweitwagen' });
+		await expect(group).toBeVisible();
+		await expect(group.getByText('HU-Termin planen')).toBeVisible();
+	} finally {
+		const response = await page.request.post(`${itemUrl.pathname}?/archiveItem`, {
+			form: {},
+			headers: { accept: 'text/html', origin: itemUrl.origin },
+			maxRedirects: 0
+		});
+		expect(response.status()).toBe(303);
+	}
 });
 
 test('a custom field can be added to a generic item and its value persists', async ({ page }) => {

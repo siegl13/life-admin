@@ -72,6 +72,7 @@ test('runtime ORIGIN with an explicit default port starts and matches the browse
 
 test('trusted proxy headers define the origin only when configured', async () => {
 	const { port } = await startServer('trusted-proxy', {
+		ORIGIN: '   ',
 		PROTOCOL_HEADER: 'x-forwarded-proto',
 		HOST_HEADER: 'x-forwarded-host'
 	});

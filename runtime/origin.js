@@ -1,10 +1,10 @@
 // Runtime origin model for the production server (see runtime/start.js).
 //
-// @sveltejs/adapter-node 6 no longer reads ORIGIN at runtime. Unless an origin
-// is baked in at build time, it builds the request URL from request headers and
-// assumes HTTPS when no protocol header is configured. That breaks same-origin
-// form POSTs on plain HTTP. Life Admin builds one image without an origin, so
-// this module decides the protocol and host headers the adapter should use.
+// Without a configured origin, adapter-node builds the request URL from
+// request headers and assumes HTTPS when no protocol header is configured.
+// That breaks same-origin form POSTs on plain HTTP. Life Admin builds one image
+// without an origin, so this module validates the runtime origin and decides
+// which protocol and host headers the adapter should use.
 
 /** Headers only this process writes. Any client-sent value is overwritten. */
 import { URL } from 'node:url';
