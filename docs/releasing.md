@@ -227,8 +227,8 @@ Technical validation before any code reaches `main`:
 - `npm run test:unit` — Unit / integration tests (Vitest).
 - `npm run build` — Production build.
 - `npm run test:e2e` — Playwright end-to-end tests.
-- Docker verification — amd64 build on every push/PR, amd64+arm64 build on
-  main.
+- Docker verification — builds for `linux/amd64` and `linux/arm64` on pull
+  requests and pushes to `main`, without publishing an image.
 - CODEOWNERS review — `@siegl13` for all files.
 - Required GitHub status checks — PR cannot merge without green CI.
 
