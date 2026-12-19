@@ -4,41 +4,16 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
-    open-pull-requests-limit: 5
+      interval: 'cron'
+      cronjob: '0 9 1,15 * *'
+    open-pull-requests-limit: 1
     ignore:
       # Revisit once svelte-check and typescript-eslint support TypeScript 7.
       - dependency-name: 'typescript'
         versions: ['7.x']
     groups:
-      svelte-toolchain:
-        patterns:
-          - '@sveltejs/adapter-node'
-          - '@sveltejs/kit'
-          - '@sveltejs/vite-plugin-svelte'
-          - 'svelte'
-          - 'svelte-check'
-          - 'vite'
-          - 'vitest'
-      npm-production:
-        dependency-type: 'production'
-        exclude-patterns:
-          - '@sveltejs/adapter-node'
-      npm-formatting:
-        patterns:
-          - 'prettier'
-          - 'prettier-plugin-svelte'
-      npm-development:
-        dependency-type: 'development'
-        exclude-patterns:
-          - '@sveltejs/kit'
-          - '@sveltejs/vite-plugin-svelte'
-          - 'svelte'
-          - 'svelte-check'
-          - 'vite'
-          - 'vitest'
-          - 'prettier'
-          - 'prettier-plugin-svelte'
+      npm-dependencies:
+        patterns: ['*']
 
   - package-ecosystem: 'docker'
     directory: '/'
