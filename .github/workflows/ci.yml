@@ -53,9 +53,6 @@ jobs:
   docker:
     runs-on: ubuntu-latest
     needs: verify
-    # Only after a merge to main, not on every PR push — the candidate/
-    # release pipeline is what needs this image; a PR doesn't.
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
